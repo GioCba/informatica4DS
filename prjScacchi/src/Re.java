@@ -1,10 +1,14 @@
-public class Re extends Pezzo{
-    Re(int riga, int colonna) {
-        super(riga, colonna);
+public class Re extends PezzoScacchi {
+    Re(CoordScacchiera posizione) {
+        super(posizione);
     }
 
     @Override
-    public boolean mossaLegale(int destR, int destC) {
+    public boolean mossaLegale(IsCoord c) {
+        CoordScacchiera coord = (CoordScacchiera) c;
+
+        int destR = coord.getRiga();
+        int destC = coord.getColonna();
         if (destR < 0 || destR > 7 || destC < 0 || destC > 7) {
             throw new IllegalArgumentException("Coordinate non valide");
         }

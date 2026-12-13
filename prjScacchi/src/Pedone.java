@@ -1,14 +1,20 @@
-public class Pedone extends Pezzo {
+public class Pedone extends PezzoScacchi {
     private boolean primaMossa;
 
-    Pedone(int riga, int colonna) {
-        super(riga, colonna);
+    Pedone(CoordScacchiera posizione) {
+        super(posizione);
+
+        int riga = posizione.getRiga();
 
         primaMossa = riga == 1 || riga == 6;
     }
 
     @Override
-    public boolean mossaLegale(int destR, int destC) {
+    public boolean mossaLegale(IsCoord c) {
+        CoordScacchiera coord = (CoordScacchiera) c;
+
+        int destR = coord.getRiga();
+        int destC = coord.getColonna();
         if (destR < 0 || destR > 7 || destC < 0 || destC > 7) {
             throw new IllegalArgumentException("Coordinate non valide");
         }

@@ -1,10 +1,15 @@
-public class Cavallo extends Pezzo{
-    Cavallo(int riga, int colonna) {
-        super(riga, colonna);
+public class Cavallo extends PezzoScacchi {
+    Cavallo(CoordScacchiera posizione) {
+        super(posizione);
     }
 
     @Override
-    public boolean mossaLegale(int destR, int destC) {
+    public boolean mossaLegale(IsCoord c) {
+        CoordScacchiera coord = (CoordScacchiera) c;
+
+        int destR = coord.getRiga();
+        int destC = coord.getColonna();
+
         if (destR < 0 || destR > 7 || destC < 0 || destC > 7) {
             throw new IllegalArgumentException("Coordinate non valide");
         }
