@@ -1,12 +1,19 @@
 public class Pedone extends PezzoScacchi {
-    private boolean primaMossa;
+    private boolean firstMove;
 
-    Pedone(CoordScacchiera posizione) {
-        super(posizione);
+    Pedone(CoordScacchiera posizione, int colore) {
+        super(posizione, colore);
 
         int riga = posizione.getRiga();
 
-        primaMossa = riga == 1 || riga == 6;
+        firstMove = riga == 1 || riga == 6;
+    }
+
+    public void setFirstMove(boolean firstMove) {
+        this.firstMove = firstMove;
+    }
+    public boolean isFirstMove() {
+        return firstMove;
     }
 
     @Override
@@ -19,18 +26,18 @@ public class Pedone extends PezzoScacchi {
             throw new IllegalArgumentException("Coordinate non valide");
         }
 
-        boolean legale;
+        int dir = (colore == 0) ? 1 : -1;
+        int dR = destR - getRiga();
+        int dC = destC - getColonna();
 
-        if (destC == getColonna()) {
-            if (Math.abs(destR - getRiga()) == 1) {
-                legale = true;
-            } else if (Math.abs(destR - getRiga()) == 2 && primaMossa) {
-                legale = true;
-            } else {
-                legale = false;
-            }
-        } else {
-            legale = false;
+        boolean legale = false;
+
+        if (dC == 0) {
+            legale = dR == dir || (dR == 2 * dir && firstMove);
+        }
+
+        if (Math.abs(dC) == 1 && dR == dir) {
+            legale = true;
         }
 
         return legale;

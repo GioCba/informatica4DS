@@ -1,6 +1,6 @@
 public class Cavallo extends PezzoScacchi {
-    Cavallo(CoordScacchiera posizione) {
-        super(posizione);
+    Cavallo(CoordScacchiera posizione, int colore) {
+        super(posizione, colore);
     }
 
     @Override

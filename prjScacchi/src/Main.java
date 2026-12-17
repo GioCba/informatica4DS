@@ -1,94 +1,124 @@
+import java.util.Scanner;
+import java.util.Random;
+
 public class Main {
     public static void main(String[] args) {
-        Scacchiera s = new Scacchiera(0);
+        Scanner input = new Scanner(System.in);
 
-        Torre t1 = new Torre(new CoordScacchiera(0,0));
-        Torre t2 = new Torre(new CoordScacchiera(0, 7));
+        int scelta;
 
-        Cavallo cav1 = new Cavallo(new CoordScacchiera(0, 1));
-        Cavallo cav2 = new Cavallo(new CoordScacchiera(0, 6));
+        Random r = new Random();
 
-        Alfiere alf1 = new Alfiere(new CoordScacchiera(0, 2));
-        Alfiere alf2 = new Alfiere(new CoordScacchiera(0, 5));
+        do {
+            System.out.println("Premere 1 per Scacchi, 2 per Gioco dell'Oca o 0 per uscire");
 
-        Re re1 = new Re(new CoordScacchiera(0, 4));
-        Regina regina1 = new Regina(new CoordScacchiera(0, 3));
+            scelta = input.nextInt();
+            // Pulizia buffer
+            input.nextLine();
 
-        s.aggiungiPezzo(t1);
-        s.aggiungiPezzo(t2);
-        s.aggiungiPezzo(cav1);
-        s.aggiungiPezzo(cav2);
-        s.aggiungiPezzo(alf1);
-        s.aggiungiPezzo(alf2);
-        s.aggiungiPezzo(re1);
-        s.aggiungiPezzo(regina1);
+            if (scelta == 1) {
+                String mossa;
 
-        for (int i = 0; i < 8; i++) {
-            s.aggiungiPezzo(new Pedone(new CoordScacchiera(1, i)));
-        }
+                Scacchiera s = new Scacchiera();
 
-        System.out.println("Scacchiera iniziale");
-        System.out.println(s.toString());
+                s.aggiungiPedina(new Torre(new CoordScacchiera(0, 0), 0));
+                s.aggiungiPedina(new Cavallo(new CoordScacchiera(0, 1), 0));
+                s.aggiungiPedina(new Alfiere(new CoordScacchiera(0, 2), 0));
+                s.aggiungiPedina(new Regina(new CoordScacchiera(0, 3), 0));
+                s.aggiungiPedina(new Re(new CoordScacchiera(0, 4), 0));
+                s.aggiungiPedina(new Alfiere(new CoordScacchiera(0, 5), 0));
+                s.aggiungiPedina(new Cavallo(new CoordScacchiera(0, 6), 0));
+                s.aggiungiPedina(new Torre(new CoordScacchiera(0, 7), 0));
 
-        System.out.println("Torre da A1 a A5 e' legale? " + t1.mossaLegale(new CoordScacchiera(4, 0)));
+                s.aggiungiPedina(new Torre(new CoordScacchiera(7, 0), 1));
+                s.aggiungiPedina(new Cavallo(new CoordScacchiera(7, 1), 1));
+                s.aggiungiPedina(new Alfiere(new CoordScacchiera(7, 2), 1));
+                s.aggiungiPedina(new Regina(new CoordScacchiera(7, 3), 1));
+                s.aggiungiPedina(new Re(new CoordScacchiera(7, 4), 1));
+                s.aggiungiPedina(new Alfiere(new CoordScacchiera(7, 5), 1));
+                s.aggiungiPedina(new Cavallo(new CoordScacchiera(7, 6), 1));
+                s.aggiungiPedina(new Torre(new CoordScacchiera(7, 7), 1));
 
-        System.out.println("Cavallo da B1 a C3 e' legale? " + cav1.mossaLegale(new CoordScacchiera(2,2)));
 
-        System.out.println("Alfiere da C1 a D2 e' legale? " + alf1.mossaLegale(new CoordScacchiera(1,3)));
+                for (int col = 0; col < 8; col++) {
+                    s.aggiungiPedina(new Pedone(new CoordScacchiera(1, col), 0));
+                    s.aggiungiPedina(new Pedone(new CoordScacchiera(6, col), 1));
+                }
+                do {
+                    System.out.println(s.toString());
 
-        System.out.println("Re da E1 a D1 e' legale? " + re1.mossaLegale(new CoordScacchiera(0, 3)));
+                    System.out.println("-- TURNO DEL " + (s.getTurno() == 0 ? "BIANCO" : "NERO") + " -- (exit per uscire)");
+                    mossa = input.nextLine();
 
-        System.out.println("Regina da D1 a D8 e' legale? " + regina1.mossaLegale(new CoordScacchiera(7, 3)));
+                    if (!mossa.equalsIgnoreCase("exit")) {
+                        try {
+                            s.muovi(mossa);
 
-        Pedone pTest = new Pedone(new CoordScacchiera(1, 0));
-        System.out.println("Pedone da A2 a A4 e' legale? " + pTest.mossaLegale(new CoordScacchiera(3, 0)));
+                            if (s.isCheckmate(s.getTurno())) {
+                                System.out.println(s.toString());
+                                System.out.println("Scacco matto!");
+                                break;
+                            }
+                            if (s.isStalemate(s.getTurno())) {
+                                System.out.println(s.toString());
+                                System.out.println("Stallo! Patta.");
+                                break;
+                            }
+                        } catch (IllegalArgumentException e) {
+                            System.out.println("Mossa non valida: " + e.getMessage());
+                        }
+                    }
+                } while (!mossa.equalsIgnoreCase("exit"));
+            } else if (scelta == 2) {
+                TabelloneOca tabellone = new TabelloneOca();
 
-        System.out.println("Pedone da A2 a A5 e' legale? " + pTest.mossaLegale(new CoordScacchiera(4, 0)));
+                int nGiocatori;
 
-        System.out.print("Pedone da A2 a fuori dalla scacchiera e' legale? ");
+                do {
+                    System.out.println("Inserire numero giocatori (2-4)");
+                    nGiocatori = input.nextInt();
+                    // Pulizia buffer
+                    input.nextLine();
+                } while (nGiocatori < 2 || nGiocatori > 4);
 
-        try {
-            System.out.println(pTest.mossaLegale(new CoordScacchiera(2, 8)));
-        } catch (RuntimeException e) {
-            System.out.println(e.getMessage());
-        }
+                PezzoTabellone[] giocatori = new PezzoTabellone[nGiocatori];
+                for (int i = 0; i < giocatori.length; i++) {
+                    giocatori[i] = new PezzoTabellone(new CoordTabellone(0));
+                    tabellone.aggiungiPedina(giocatori[i]);
+                }
 
-        Scacchiera boardDama = new Scacchiera(1);
+                int turno = 0;
 
-        boardDama.aggiungiPezzo(new PezzoDama(new CoordScacchiera(0,0)));
-        boardDama.aggiungiPezzo(new PezzoDama(new CoordScacchiera(0,2)));
-        boardDama.aggiungiPezzo(new PezzoDama(new CoordScacchiera(0,4)));
-        boardDama.aggiungiPezzo(new PezzoDama(new CoordScacchiera(0,6)));
-        boardDama.aggiungiPezzo(new PezzoDama(new CoordScacchiera(1,1)));
-        boardDama.aggiungiPezzo(new PezzoDama(new CoordScacchiera(1,3)));
-        boardDama.aggiungiPezzo(new PezzoDama(new CoordScacchiera(1,5)));
-        boardDama.aggiungiPezzo(new PezzoDama(new CoordScacchiera(1,7)));
-        boardDama.aggiungiPezzo(new PezzoDama(new CoordScacchiera(2,0)));
-        boardDama.aggiungiPezzo(new PezzoDama(new CoordScacchiera(2,2)));
-        boardDama.aggiungiPezzo(new PezzoDama(new CoordScacchiera(2,4)));
-        boardDama.aggiungiPezzo(new PezzoDama(new CoordScacchiera(2,6)));
+                String mossa;
 
-        System.out.println(boardDama.toString());
+                do {
+                    System.out.println(tabellone.toString());
 
-        Tabellone t = new Tabellone(5);
+                    System.out.println("-- TURNO GIOCATORE N." + (turno + 1) + " --");
+                    System.out.println("Lanciare dado? y/n");
 
-        PezzoTabellone pedinaTabellone = new PezzoTabellone(new CoordTabellone(0));
+                    mossa = input.nextLine();
 
-        t.aggiungiPedina(pedinaTabellone);
-        t.aggiungiPedina(new PezzoTabellone(new CoordTabellone(0)));
-        t.aggiungiPedina(new PezzoTabellone(new CoordTabellone(2)));
+                    if (mossa.equalsIgnoreCase("y")) {
+                        int rollDado1 = r.nextInt(6) + 1;
+                        int rollDado2 = r.nextInt(6) + 1;
 
-        System.out.println("La pedina si puo' spostare da casella 0 a casella 2? " + t.mossaLegale(pedinaTabellone, new CoordTabellone(2)));
+                        int spostamento = rollDado1 + rollDado2;
 
-        System.out.println("La pedina si puo' spostare da casella 0 a casella 7 (fuori da tabellone)? " + t.mossaLegale(pedinaTabellone, new CoordTabellone(7)));
+                        System.out.println("Spostamento di " + spostamento + " caselle");
 
-        System.out.println("--- PRIMA SPOSTAMENTO ---");
-        System.out.println(t.toString());
+                        tabellone.muoviPedina(giocatori[turno], spostamento);
 
-        t.muoviPedina(pedinaTabellone, new CoordTabellone(1));
+                        turno = (turno + 1) % nGiocatori;
+                    } else if (mossa.equalsIgnoreCase("n")){
+                        System.out.println("Uscita dal gioco");
+                    } else {
+                        System.out.println("Scelta non valida, riprova");
+                    }
+                } while (!mossa.equalsIgnoreCase("n"));
+            }
+        } while (scelta != 0);
 
-        System.out.println("--- POST SPOSTAMENTO ---");
-        System.out.println(t.toString());
-
+        input.close();
     }
 }

@@ -1,26 +1,41 @@
-public class Tabellone {
+public class TabelloneOca implements IsBoard {
     private Casella[] tabellone;
 
-    Tabellone(int caselle) {
-        tabellone = new Casella[caselle];
+    TabelloneOca() {
+        tabellone = new Casella[64];
         for (int i = 0; i < tabellone.length; i++) {
             tabellone[i] = new Casella();
         }
     }
 
     public void aggiungiPedina(IsPedina p) {
-        CoordTabellone c = (CoordTabellone) p.getPosizione();
+        CoordTabellone c = (CoordTabellone) p.getCoord();
 
-        tabellone[c.getPosizione()].aggiungiPedina(p);
+        if (c.getPosizione() >= 0 && c.getPosizione() < tabellone.length) {
+            tabellone[c.getPosizione()].aggiungiPedina(p);
+        } else {
+            throw new IllegalArgumentException("Posizione non valida");
+        }
     }
 
-    public void muoviPedina(IsPedina p, IsCoord destinazione) {
+    @Override
+    public boolean isInside(IsCoord coord) {
+        if (!(coord instanceof CoordTabellone c)) {
+            throw new IllegalArgumentException("Coordinate non valide per il tabellone");
+        }
+        return c.getPosizione() >= 0 && c.getPosizione() < tabellone.length;
+    }
+
+    public void muoviPedina(IsPedina p, int dado) {
+        PezzoTabellone sorgente = (PezzoTabellone) p;
+
+
+        CoordTabellone destinazione = new CoordTabellone(sorgente.getCoord().getPosizione() + dado);
         if (mossaLegale(p, destinazione)) {
-            CoordTabellone partenza = (CoordTabellone) p.getPosizione();
-            CoordTabellone arrivo = (CoordTabellone) destinazione;
+            CoordTabellone partenza = (CoordTabellone) p.getCoord();
 
             int idxPartenza = partenza.getPosizione();
-            int idxArrivo = arrivo.getPosizione();
+            int idxArrivo = destinazione.getPosizione();
 
             Casella cPartenza = tabellone[idxPartenza];
             IsPedina[] pedine = cPartenza.getPedine();
@@ -34,7 +49,7 @@ public class Tabellone {
             }
 
             // Se aggiungi setPosizione(IsCoord) su IsPedina/Pedina:
-            // p.setPosizione(destinazione);
+            p.setPosizione(destinazione);
 
             tabellone[idxArrivo].aggiungiPedina(p);
         }

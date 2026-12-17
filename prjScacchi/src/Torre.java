@@ -1,6 +1,15 @@
 public class Torre extends PezzoScacchi {
-    Torre(CoordScacchiera posizione) {
-        super(posizione);
+    private boolean firstMove;
+    Torre(CoordScacchiera posizione, int colore) {
+        super(posizione, colore);
+        firstMove = true;
+    }
+
+    public void setFirstMove(boolean firstMove) {
+        this.firstMove = firstMove;
+    }
+    public boolean isFirstMove() {
+        return firstMove;
     }
 
     @Override

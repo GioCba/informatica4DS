@@ -1,7 +1,14 @@
 public abstract class PezzoScacchi extends Pedina implements IsPedina {
+    protected int colore;
 
-    PezzoScacchi(CoordScacchiera posizione) {
+
+    PezzoScacchi(CoordScacchiera posizione, int colore) {
         super(posizione);
+        this.colore = colore;
+    }
+
+    public int getColore() {
+        return colore;
     }
 
     public abstract boolean mossaLegale(IsCoord posizione);
@@ -27,7 +34,7 @@ public abstract class PezzoScacchi extends Pedina implements IsPedina {
     }
 
     @Override
-    public CoordScacchiera getPosizione() {
+    public CoordScacchiera getCoord() {
         return (CoordScacchiera) posizione;
     }
 

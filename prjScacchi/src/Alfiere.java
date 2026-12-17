@@ -1,6 +1,6 @@
 public class Alfiere extends PezzoScacchi {
-    Alfiere(CoordScacchiera posizione) {
-        super(posizione);
+    Alfiere(CoordScacchiera posizione, int colore) {
+        super(posizione, colore);
     }
 
     @Override

@@ -1,5 +1,5 @@
 public interface IsPedina {
-    IsCoord getPosizione();
+    IsCoord getCoord();
     void setPosizione(IsCoord nuovaPos);
     boolean mossaLegale(IsCoord coord);
     String getSimbolo();

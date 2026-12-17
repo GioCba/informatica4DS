@@ -9,7 +9,7 @@ public abstract class Pedina implements IsPedina {
     }
 
     @Override
-    public IsCoord getPosizione() {
+    public IsCoord getCoord() {
         return posizione;
     }
 

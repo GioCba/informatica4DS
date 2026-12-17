@@ -1,6 +1,6 @@
 public class Regina extends PezzoScacchi {
-    Regina(CoordScacchiera posizione) {
-        super(posizione);
+    Regina(CoordScacchiera posizione, int colore) {
+        super(posizione, colore);
     }
 
     @Override

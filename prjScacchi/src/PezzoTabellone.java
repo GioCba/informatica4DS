@@ -16,8 +16,7 @@ public class PezzoTabellone extends Pedina implements IsPedina {
             int arrivo = dest.getPosizione();
 
             int passi = arrivo - partenza;
-            legale = passi >= 1 && passi <= 6;
-
+            legale = passi >= 1 && passi <= 12;
         }
 
         return legale;
@@ -31,7 +30,7 @@ public class PezzoTabellone extends Pedina implements IsPedina {
     }
 
     @Override
-    public CoordTabellone getPosizione() {
+    public CoordTabellone getCoord() {
         return (CoordTabellone) posizione;
     }
 

@@ -1,6 +1,16 @@
 public class Re extends PezzoScacchi {
-    Re(CoordScacchiera posizione) {
-        super(posizione);
+    private boolean firstMove;
+
+    Re(CoordScacchiera posizione, int colore) {
+        super(posizione, colore);
+        firstMove = true;
+    }
+
+    public void setFirstMove(boolean firstMove) {
+        this.firstMove = firstMove;
+    }
+    public boolean isFirstMove() {
+        return firstMove;
     }
 
     @Override
@@ -16,7 +26,10 @@ public class Re extends PezzoScacchi {
         int diffR = Math.abs(destR - getRiga());
         int diffC = Math.abs(destC - getColonna());
 
-        return (diffC <= 1 && diffR <= 1) && (diffR > 0 || diffC > 0);
+        boolean normalMove = (diffC <= 1 && diffR <= 1) && (diffR > 0 || diffC > 0);
+        boolean castleAttempt = firstMove && (diffC == 2 && diffR == 0);
+
+        return normalMove || castleAttempt;
     }
 
     @Override
