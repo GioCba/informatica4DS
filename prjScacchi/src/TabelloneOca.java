@@ -74,6 +74,7 @@ public class TabelloneOca implements IsBoard {
     @Override
     public String toString() {
         String res = "";
+        int nGiocatori = 1;
 
         for (int i = 0; i < tabellone.length; i++) {
             IsPedina[] pedine = tabellone[i].getPedine();
@@ -84,7 +85,29 @@ public class TabelloneOca implements IsBoard {
 
                 int n = tabellone[i].getDl();
                 for (int j = 0; j < n; j++) {
-                    res += pedine[j].getSimbolo() + " ";
+                    String colore = "";
+
+                    switch(nGiocatori) {
+                        case 1:
+                            // code block
+                            colore = Colori.BLU;
+                            break;
+                        case 2:
+                            // code block
+                            colore = Colori.GIALLO;
+                            break;
+                        case 3:
+                            colore = Colori.ROSSO;
+                            break;
+                        case 4:
+                            colore = Colori.VERDE;
+                            break;
+                        default:
+                            colore = "";
+                            // code block
+                    }
+                    res += colore + pedine[j].getSimbolo() + Colori.RESET + " ";
+                    nGiocatori++;
                 }
 
                 res += "] ";
